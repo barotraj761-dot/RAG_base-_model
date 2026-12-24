@@ -1,5 +1,6 @@
 import os
 import re
+from io import StringIO
 import pandas as pd
 import streamlit as st
 from langchain_core.documents import Document
@@ -241,7 +242,7 @@ def load_embeddings():
 
 @st.cache_resource
 def build_retriever_cached(csv_signature: str, records_json: str):
-    records = pd.read_json(records_json)
+    records = pd.read_json(StringIO(records_json), orient="records")
     docs = []
     for i, row in records.iterrows():
         text = (
@@ -256,7 +257,7 @@ def build_retriever_cached(csv_signature: str, records_json: str):
     return vectorstore.as_retriever(search_kwargs={"k": 10})
 
 sig = f"{source_label}_{len(df)}_{list(df.columns)}"
-retriever = build_retriever_cached(sig, df.to_json())
+retriever = build_retriever_cached(sig, df.to_json(orient="records"))
 
 # ==========================================================
 # HERO + TELEMETRY METRICS
