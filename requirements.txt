@@ -1,0 +1,7 @@
+streamlit
+pandas
+langchain-core
+langchain-huggingface
+langchain-community
+faiss-cpu
+sentence-transformers
